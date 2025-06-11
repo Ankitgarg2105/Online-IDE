@@ -6,7 +6,7 @@ import { S3Object } from "../../types/s3object";
 
 dotenv.config();
 
-export async function getFolderStructure(req: Request, res: Response) {
+export default async function getFolderStructureList(req: Request, res: Response) {
   const bucket = process.env.AWS_BUCKET_NAME!;
   const prefix = "users/Ankitgarg2105/VCode";
 
@@ -34,9 +34,7 @@ export async function getFolderStructure(req: Request, res: Response) {
         };
     });
 
-    const tree_structure = parseS3ObjectsToTree(final as S3Object[]);
-
-    res.json(tree_structure);
+    res.json(final);
   } catch (err) {
     console.error("Error fetching S3 folder structure:", err);
     res.status(500).json({ error: "Failed to get S3 folder structure" });
