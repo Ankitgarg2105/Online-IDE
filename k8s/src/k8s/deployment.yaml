@@ -34,9 +34,9 @@ spec:
               fi
           env:
             - name: AWS_ACCESS_KEY_ID
-              value: "YOUR_AWS_ACCESS_KEY_ID"
+              value: 
             - name: AWS_SECRET_ACCESS_KEY
-              value: "YOUR_AWS_SECRET_ACCESS_KEY"
+              value: 
             - name: AWS_DEFAULT_REGION
               value: ap-south-1
             - name: USERNAME
